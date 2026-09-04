@@ -14,6 +14,7 @@ in {
     "/terminal"
     "/music"
     "/images"
+    "/i18n"
 
     "/numlock.nix"
     "/git.nix"

@@ -1,12 +1,11 @@
-{pkgs, ...}: {
+{config, ...}: {
   services.greetd = {
     enable = true;
-    settings = rec {
-      initial_session = {
-        command = "${pkgs.sway}/bin/sway";
-        user = "puppy";
-      };
-      default_session = initial_session;
+    settings = {
+      default_session.command = let
+        hmSessions = "${config.services.displayManager.sessionData.desktops}/share";
+      in 
+        "env XDG_DATA_DIRS=${hmSessions}:$XDG_DATA_DIRS noctalia-greeter-session";
     };
   };
 }

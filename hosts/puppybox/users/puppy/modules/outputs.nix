@@ -1,6 +1,6 @@
 {
   wayland.windowManager.sway.config.output = {
-    DP-2 = {
+    DP-1 = {
       # primary monitor
       mode = "2560x1440@164.987Hz";
       pos = "0 0";

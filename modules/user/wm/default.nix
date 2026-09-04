@@ -1,7 +1,10 @@
 {
   imports = [
-    ./miracle
-    ./sway
-    ./i3status.nix
+    #./miracle
+    #./sway
+    ./niri
+    
+    ./noctalia.nix
+    #./i3status.nix
   ];
 }

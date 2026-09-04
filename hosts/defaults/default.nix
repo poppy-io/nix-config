@@ -12,7 +12,8 @@ in {
     "/secrets.nix"
 
     "/boot.nix"
-    "/greetd.nix"
+    #"/greetd.nix"
+    "/noctalia.nix"
 
     "/tty.nix"
 
