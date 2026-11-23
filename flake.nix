@@ -58,10 +58,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dusklight = {
-      url ="git+https://github.com/TwilitRealm/dusklight?ref=main&submodules=1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 

@@ -6,7 +6,7 @@
       prefer-no-csd = true;
 
       environment = {
-        GTK_IM_MODULE = "fcitx";
+        #GTK_IM_MODULE = "fcitx";
         QT_IM_MODULE = "fcitx";
         NIXOS_OZONE_WL = "1";
       };
@@ -41,7 +41,7 @@
         }
       ];
 
-      spawn-at-startup = [ { sh = "noctalia"; } { sh = "vesktop"; } { sh = "fcitx5 -d --replace"; } ];
+      spawn-at-startup = [ { sh = "noctalia"; } { sh = "vesktop --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime"; } { sh = "fcitx5 -d --replace"; } ];
       
       binds = {
         "Mod+Shift+Slash".action.show-hotkey-overlay = [];

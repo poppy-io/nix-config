@@ -14,23 +14,22 @@
     ];
   };
   
-  programs = {
-    noctalia-greeter = {
-      enable = true;
-      greeter-args = "--session niri";
-
-      settings = {
-        keyboard = {
-          layout = "gb";
-        };
-        output = {
-          name = "DP-1";
-        };
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    greeter-args = "--session niri";
+    
+    settings = {
+      keyboard = {
+        layout = "gb";
+      };
+      output = {
+        name = "DP-1";
       };
     };
-
-    niri.enable = true;
   };
+
+  programs.niri.enable = true;
+  
 
   # ensure user-level .desktop files visible to greeter
   environment.profiles = [
