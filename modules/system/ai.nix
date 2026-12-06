@@ -31,18 +31,12 @@ in
   # --- llama.cpp server ---
   services.llama-cpp = {
     enable = true;
-    package = pkgs.llama-cpp-vulkan;   # try pkgs.llama-cpp-rocm to compare
+    package = pkgs.llama-cpp-vulkan;
 
-    # nixos-unstable (RFC42 .settings):
-    #settings.host = "127.0.0.1";
-    #settings.port = 8080;
-    #settings.models-preset =
-    #  (pkgs.formats.ini { }).generate "models-preset.ini" qwenPreset;
-
-    # nixos-25.11 stable instead (comment out the three lines above):
-     host = "127.0.0.1";
-     port = 8080;
-     modelsPreset = qwenPreset;
+    settings.host = "127.0.0.1";
+    settings.port = 8080;
+    settings.models-preset =
+      (pkgs.formats.ini { }).generate "models-preset.ini" qwenPreset;
   };
 
   # Fixes the shader-cache failure on the service (nixpkgs issue 441531)
