@@ -6,16 +6,21 @@ let
     "qwen4-35b-a3b" = {
       hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
       alias = "qwen4-35b-a3b";
+      no-mmproj-auto = "true";    # coding CLI never uses vision; frees VRAM
       n-gpu-layers = "99";
       n-cpu-moe = "20";            # tune against VRAM
+      moe-cache-mib = "1024";     # GPU cache for the CPU-resident experts
       ctx-size = "65536";
       flash-attn = "on";
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";
       jinja = "true";
-      load-mode = "mmap";          # verify these three flag names
-      lazy-mode = "on";            # with `llama-server --help` on 1.1.1
+      # lazy-mode "on" requires mmap, so keep these three together
+      load-mode = "mmap";
+      lazy-mode = "on";
       override-tensor = "per_layer_token_embd=CPU";
+      spec-type = "draft-mtp";    # experimental; drop if the arch lacks MTP support
+      spec-draft-n-max = "2";
       temp = "1.0"; top-p = "0.95"; top-k = "20"; min-p = "0.0";
       presence-penalty = "0.0";
     };
