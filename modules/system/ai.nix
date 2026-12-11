@@ -3,25 +3,51 @@
 let
   # Shared between the stable and unstable variants below.
   qwenPreset = {
-    "qwen3.6-35b-a3b" = {
-      hf-repo = "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M";  # verify the repo/quant name on Hugging Face
-      alias = "qwen3.6-35b-a3b";
+    "qwen4-35b-a3b" = {
+      hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+      alias = "qwen4-35b-a3b";
       n-gpu-layers = "99";
-      n-cpu-moe = "20";        # tune against VRAM
+      n-cpu-moe = "20";            # tune against VRAM
       ctx-size = "65536";
       flash-attn = "on";
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";
       jinja = "true";
-      
-      # Thinking-mode settings from the model card
-      temp = "1.0";
-      top-p = "0.95";
-      top-k = "20";
-      min-p = "0.0";
-      presence-penalty = "1.5";
-      repeat-penalty = "1.0";
+      load-mode = "mmap";          # verify these three flag names
+      lazy-mode = "on";            # with `llama-server --help` on 1.1.1
+      override-tensor = "per_layer_token_embd=CPU";
+      temp = "1.0"; top-p = "0.95"; top-k = "20"; min-p = "0.0";
+      presence-penalty = "0.0";
     };
+  };
+
+  # Declarative qwen-code settings, deployed to system scope
+  # (/etc/qwen-code/settings.json) so the CLI fully owns ~/.qwen/settings.json
+  # and runtime permission grants survive rebuilds.
+  qwenSettings = {
+    env.LOCAL_API_KEY = "none";
+    security.auth.selectedType = "openai";
+    model.name = "qwen4-35b-a3b";
+    modelProviders.openai = [
+      {
+        id = "qwen4-35b-a3b";
+        name = "Qwen4-35B-A3B (local)";
+        envKey = "LOCAL_API_KEY";
+        baseUrl = "http://127.0.0.1:8080/v1";
+        generationConfig = {
+          timeout = 300000;
+          streamIdleTimeoutMs = 600000;
+          maxRetries = 1;
+          contextWindowSize = 65536;
+          samplingParams = {
+            temperature = 1.0;
+            top_p = 0.95;
+            top_k = 20;
+            max_tokens = 8192;
+          };
+        };
+      }
+    ];
   };
 in
 {
@@ -44,6 +70,11 @@ in
     XDG_CACHE_HOME = "/var/cache/llama-cpp";
     MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
   };
+
+  # Declarative qwen-code settings at system scope. permissions.allow is merged
+  # across all scopes, so the CLI's runtime grants in ~/.qwen/settings.json
+  # union with these rather than being overwritten on rebuild.
+  environment.etc."qwen-code/settings.json".text = builtins.toJSON qwenSettings;
 
   # for running vulkaninfo, llama-bench, etc. directly
   users.users.puppy.extraGroups = [ "video" "render" ];

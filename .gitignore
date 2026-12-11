@@ -8,3 +8,6 @@
 
 # Qwen (per-repo context and settings — local-only)
 .qwen/
+
+# Nix build artifacts
+result
