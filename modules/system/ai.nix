@@ -19,8 +19,9 @@ let
       load-mode = "mmap";
       lazy-mode = "on";
       override-tensor = "per_layer_token_embd=CPU";
+      threads = "12";             # CPU runs 20 MoE layers' experts; use SMT
       spec-type = "draft-mtp";    # experimental; drop if the arch lacks MTP support
-      spec-draft-n-max = "2";
+      spec-draft-n-max = "3";
       temp = "1.0"; top-p = "0.95"; top-k = "20"; min-p = "0.0";
       presence-penalty = "0.0";
     };
